@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>LightLab — Atestados Online</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo" onclick="showPage('home')">
+            <div class="logo-mark">
+                <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 2L10.5 6.5H13L9.5 9.5L11 14L8 11.5L5 14L6.5 9.5L3 6.5H5.5L8 2Z" fill="#111"
+                        stroke="#111" stroke-width="0.5" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <div class="logo-text">
+                <em>Light</em><strong>lab</strong>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <div class="nav-links">
+                <a onclick="showPage('home')">Início</a>
+                <a onclick="showPage('login-menu')">Entrar</a>
+            </div>
+            <button class="btn btn-gold" onclick="showPage('menu')">Criar conta</button>
+            <div class="nav-hamburger" onclick="toggleMobileMenu()" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a onclick="showPage('home'); closeMobileMenu()">🏠 Início</a>
+        <div class="m-divider"></div>
+        <a onclick="showPage('login-menu'); closeMobileMenu()">🔑 Entrar na conta</a>
+        <a onclick="showPage('menu'); closeMobileMenu()" style="color:var(--gold);">✦ Criar conta</a>
+    </div>
+
+    <!-- ═══ HOME ═══ -->
+    <div class="page" id="page-home">
+        <div class="home-glow"></div>
+        <div class="home-grid"></div>
+
+        <div class="home-content">
+            <div class="home-pill">Atestados médicos digitais · 2026</div>
+
+            <h1 class="home-title">
+                Atestados<br /><em>entregues</em><br />na hora.
+            </h1>
+
+            <p class="home-sub">
+                A LightLab conecta trabalhadores, médicos e empresas<br class="hide-mobile" />
+                em uma plataforma segura de emissão de atestados online.
+            </p>
+
+            <div class="home-cta">
+                <button class="btn btn-gold" onclick="showPage('menu')">Criar conta →</button>
+                <button class="btn btn-ghost" onclick="showPage('login-menu')">Já tenho conta</button>
+            </div>
+
+            <div class="home-stats">
+                <div class="stat">
+                    <div class="stat-num">12k+</div>
+                    <div class="stat-label">Atestados</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">850+</div>
+                    <div class="stat-label">Médicos</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">230+</div>
+                    <div class="stat-label">Empresas</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">100%</div>
+                    <div class="stat-label">Digital</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-section">
+            <div class="features-label">✦ Funcionalidades</div>
+            <h2 class="features-title">Para cada perfil,<br /><em style="font-style:italic; color:var(--gold)">uma
+                    solução.</em></h2>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon-wrap">🩺</div>
+                    <h3>Médicos</h3>
+                    <p>Emita atestados digitais com assinatura eletrônica e validade jurídica completa, de qualquer
+                        lugar.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon-wrap">🧑‍💼</div>
+                    <h3>Trabalhadores</h3>
+                    <p>Solicite e receba atestados médicos sem sair de casa. Histórico completo na palma da mão.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon-wrap">🏢</div>
+                    <h3>Empresas</h3>
+                    <p>Gerencie afastamentos de colaboradores com total rastreabilidade e integração com o RH.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>© 2026 LightLab · Todos os direitos reservados</footer>
+    </div>
+
+    <!-- ═══ MENU CADASTRO ═══ -->
+    <div class="page" id="page-menu">
+        <div class="select-wrap">
+            <div class="select-header">
+                <h2>Criar <em style="font-style:italic">conta</em></h2>
+                <p>Selecione seu perfil para se cadastrar na LightLab</p>
+            </div>
+            <div class="select-cards">
+                <div class="select-card" onclick="showPage('cadastro-trabalhador')">
+                    <span class="select-card-icon">🧑‍💼</span>
+                    <h3>Trabalhador</h3>
+                    <p>Solicite atestados médicos e acompanhe seus documentos</p>
+                    <span class="card-arrow">Cadastrar →</span>
+                </div>
+                <div class="select-card" onclick="showPage('cadastro-medico')">
+                    <span class="select-card-icon">🩺</span>
+                    <h3>Médico</h3>
+                    <p>Emita e assine atestados digitais para seus pacientes</p>
+                    <span class="card-arrow">Cadastrar →</span>
+                </div>
+                <div class="select-card" onclick="showPage('cadastro-empresa')">
+                    <span class="select-card-icon">🏢</span>
+                    <h3>Empresa</h3>
+                    <p>Gerencie colaboradores e valide atestados de forma centralizada</p>
+                    <span class="card-arrow">Cadastrar →</span>
+                </div>
+            </div>
+            <p style="margin-top:2rem; font-size:0.85rem; color:var(--cream-dim);">
+                Já tem conta? <span onclick="showPage('login-menu')"
+                    style="color:var(--cream); cursor:pointer; font-weight:600; text-decoration:underline; text-underline-offset:3px;">Entrar
+                    →</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- ═══ MENU LOGIN ═══ -->
+    <div class="page" id="page-login-menu">
+        <div class="select-wrap">
+            <div class="select-header">
+                <h2>Entrar na <em style="font-style:italic">conta</em></h2>
+                <p>Selecione seu perfil para acessar a plataforma</p>
+            </div>
+            <div class="select-cards">
+                <div class="select-card" onclick="showPage('login-trabalhador')">
+                    <span class="select-card-icon">🧑‍💼</span>
+                    <h3>Trabalhador</h3>
+                    <p>Acesse seus atestados e solicitações</p>
+                    <span class="card-arrow">Entrar →</span>
+                </div>
+                <div class="select-card" onclick="showPage('login-medico')">
+                    <span class="select-card-icon">🩺</span>
+                    <h3>Médico</h3>
+                    <p>Gerencie seus atestados emitidos</p>
+                    <span class="card-arrow">Entrar →</span>
+                </div>
+                <div class="select-card" onclick="showPage('login-empresa')">
+                    <span class="select-card-icon">🏢</span>
+                    <h3>Empresa</h3>
+                    <p>Painel administrativo de colaboradores</p>
+                    <span class="card-arrow">Entrar →</span>
+                </div>
+            </div>
+            <p style="margin-top:2rem; font-size:0.85rem; color:var(--cream-dim);">
+                Não tem conta? <span onclick="showPage('menu')"
+                    style="color:var(--cream); cursor:pointer; font-weight:600; text-decoration:underline; text-underline-offset:3px;">Criar
+                    conta →</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- ═══════════ CADASTRO: TRABALHADOR ═══════════ -->
+    <div class="form-page" id="page-cadastro-trabalhador">
+        <div class="form-wrap">
+            <div class="form-back" onclick="showPage('menu')">← Voltar</div>
+            <div class="form-head">
+                <div class="form-badge">🧑‍💼 Trabalhador · Cadastro</div>
+                <h2 class="form-title">Crie sua<br /><em>conta.</em></h2>
+                <p class="form-subtitle">Preencha seus dados para começar a solicitar atestados online.</p>
+            </div>
+            <div class="form-card">
+                <div class="form-section">Dados Pessoais</div>
+                <div class="field">
+                    <label>Nome Completo *</label>
+                    <input type="text" placeholder="Ex: Maria da Silva" id="ct-nome" required />
+                </div>
+                <div class="field">
+                    <label>CPF *</label>
+                    <input type="text" placeholder="000.000.000-00" id="ct-cpf" maxlength="14" oninput="maskCPF(this)"
+                        required />
+                </div>
+                <hr class="form-divider" />
+                <div class="form-section">Vínculo Empresarial</div>
+                <div class="field">
+                    <label>Empresa</label>
+                    <input type="text" placeholder="Nome da empresa" id="ct-empresa" />
+                </div>
+                <div class="field">
+                    <label>Código da Empresa</label>
+                    <input type="text" placeholder="Ex: EMP-00123" id="ct-cod" />
+                    <div class="field-hint">Solicite o código ao RH da sua empresa</div>
+                </div>
+                <hr class="form-divider" />
+                <div class="form-section">Acesso</div>
+                <div class="field">
+                    <label>E-mail *</label>
+                    <input type="email" placeholder="seu@email.com" id="ct-email" required />
+                </div>
+                <div class="field-row">
+                    <div class="field">
+                        <label>Senha *</label>
+                        <input type="password" placeholder="••••••••" id="ct-senha" required />
+                    </div>
+                    <div class="field">
+                        <label>Confirmar *</label>
+                        <input type="password" placeholder="••••••••" id="ct-senha2" required />
+                    </div>
+                </div>
+                <button class="btn-submit" onclick="submitCadastro('trabalhador')">Criar Conta →</button>
+                <p class="form-terms">
+                    Ao criar uma conta você concorda com os<br />
+                    <a href="#">Termos de Uso</a> e <a href="#">Política de Privacidade</a>
+                </p>
+                <p class="form-alt">Já tem conta? <span onclick="showPage('login-trabalhador')">Entrar →</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ CADASTRO: MÉDICO ═══════════ -->
+    <div class="form-page" id="page-cadastro-medico">
+        <div class="form-wrap">
+            <div class="form-back" onclick="showPage('menu')">← Voltar</div>
+            <div class="form-head">
+                <div class="form-badge">🩺 Médico · Cadastro</div>
+                <h2 class="form-title">Cadastro<br /><em>Médico.</em></h2>
+                <p class="form-subtitle">Registre-se para emitir atestados digitais com validade legal.</p>
+            </div>
+            <div class="form-card">
+                <div class="form-section">Dados Profissionais</div>
+                <div class="field-row">
+                    <div class="field">
+                        <label>CRM *</label>
+                        <input type="text" placeholder="Ex: 123456" id="cm-crm" required />
+                    </div>
+                    <div class="field">
+                        <label>UF *</label>
+                        <select id="cm-uf">
+                            <option value="">Estado</option>
+                            <option>AM</option>
+                            <option>SP</option>
+                            <option>RJ</option>
+                            <option>MG</option>
+                            <option>PR</option>
+                            <option>RS</option>
+                            <option>BA</option>
+                            <option>CE</option>
+                            <option>PE</option>
+                            <option>SC</option>
+                            <option>GO</option>
+                            <option>DF</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Nome Completo *</label>
+                    <input type="text" placeholder="Dr(a). Nome Completo" id="cm-nome" required />
+                </div>
+                <div class="field">
+                    <label>CPF *</label>
+                    <input type="text" placeholder="000.000.000-00" id="cm-cpf" maxlength="14" oninput="maskCPF(this)"
+                        required />
+                </div>
+                <hr class="form-divider" />
+                <div class="form-section">Contato</div>
+                <div class="field">
+                    <label>Gmail *</label>
+                    <input type="email" placeholder="medico@gmail.com" id="cm-gmail" required />
+                </div>
+                <div class="field">
+                    <label>Número (com DDD) *</label>
+                    <input type="tel" placeholder="(92) 99999-9999" id="cm-tel" maxlength="15" oninput="maskTel(this)"
+                        required />
+                </div>
+                <hr class="form-divider" />
+                <div class="form-section">Acesso</div>
+                <div class="field-row">
+                    <div class="field">
+                        <label>Senha *</label>
+                        <input type="password" placeholder="••••••••" id="cm-senha" required />
+                    </div>
+                    <div class="field">
+                        <label>Confirmar *</label>
+                        <input type="password" placeholder="••••••••" id="cm-senha2" required />
+                    </div>
+                </div>
+                <button class="btn-submit" onclick="submitCadastro('medico')">Criar Conta →</button>
+                <p class="form-terms">Seus dados são protegidos conforme a LGPD. <a href="#">Ver política</a></p>
+                <p class="form-alt">Já tem conta? <span onclick="showPage('login-medico')">Entrar →</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ CADASTRO: EMPRESA ═══════════ -->
+    <div class="form-page" id="page-cadastro-empresa">
+        <div class="form-wrap">
+            <div class="form-back" onclick="showPage('menu')">← Voltar</div>
+            <div class="form-head">
+                <div class="form-badge">🏢 Empresa · Cadastro</div>
+                <h2 class="form-title">Cadastro<br /><em>Empresarial.</em></h2>
+                <p class="form-subtitle">Conecte sua empresa e gerencie atestados de todos os colaboradores.</p>
+            </div>
+            <div class="form-card">
+                <div class="form-section">Dados da Empresa</div>
+                <div class="field">
+                    <label>Razão Social *</label>
+                    <input type="text" placeholder="Nome oficial da empresa" id="ce-nome" required />
+                </div>
+                <div class="field">
+                    <label>CNPJ *</label>
+                    <input type="text" placeholder="00.000.000/0000-00" id="ce-cnpj" maxlength="18"
+                        oninput="maskCNPJ(this)" required />
+                </div>
+                <hr class="form-divider" />
+                <div class="form-section">Endereço</div>
+                <div class="field">
+                    <label>Endereço Completo *</label>
+                    <input type="text" placeholder="Rua, número, bairro, cidade - UF" id="ce-end" required />
+                </div>
+                <hr class="form-divider" />
+                <div class="form-section">Contato</div>
+                <div class="field">
+                    <label>Gmail Corporativo *</label>
+                    <input type="email" placeholder="rh@empresa.com" id="ce-gmail" required />
+                </div>
+                <div class="field">
+                    <label>Número (com DDD) *</label>
+                    <input type="tel" placeholder="(92) 3333-3333" id="ce-tel" maxlength="15" oninput="maskTel(this)"
+                        required />
+                </div>
+                <hr class="form-divider" />
+                <div class="form-section">Acesso Admin</div>
+                <div class="field-row">
+                    <div class="field">
+                        <label>Senha *</label>
+                        <input type="password" placeholder="••••••••" id="ce-senha" required />
+                    </div>
+                    <div class="field">
+                        <label>Confirmar *</label>
+                        <input type="password" placeholder="••••••••" id="ce-senha2" required />
+                    </div>
+                </div>
+                <button class="btn-submit" onclick="submitCadastro('empresa')">Criar Conta →</button>
+                <p class="form-terms">
+                    Ao criar uma conta corporativa você concorda com os<br />
+                    <a href="#">Termos Empresariais</a> e <a href="#">Política de Privacidade</a>
+                </p>
+                <p class="form-alt">Já tem conta? <span onclick="showPage('login-empresa')">Entrar →</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ LOGIN: TRABALHADOR ═══════════ -->
+    <div class="form-page" id="page-login-trabalhador">
+        <div class="form-wrap">
+            <div class="form-back" onclick="showPage('login-menu')">← Voltar</div>
+            <div class="form-head">
+                <div class="form-badge">🧑‍💼 Trabalhador · Login</div>
+                <h2 class="form-title">Bem-vindo<br /><em>de volta.</em></h2>
+                <p class="form-subtitle">Entre com seu e-mail e senha para acessar sua conta.</p>
+            </div>
+            <div class="form-card">
+                <div class="field">
+                    <label>E-mail *</label>
+                    <input type="email" placeholder="seu@email.com" id="lt-email" required />
+                </div>
+                <div class="field">
+                    <label>Senha *</label>
+                    <input type="password" placeholder="••••••••" id="lt-senha" required />
+                    <span class="forgot">Esqueci minha senha</span>
+                </div>
+                <button class="btn-submit" onclick="submitLogin('trabalhador')">Entrar →</button>
+                <div class="login-divider"><span>ou</span></div>
+                <p class="form-alt">Não tem conta? <span onclick="showPage('cadastro-trabalhador')">Criar conta →</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ LOGIN: MÉDICO ═══════════ -->
+    <div class="form-page" id="page-login-medico">
+        <div class="form-wrap">
+            <div class="form-back" onclick="showPage('login-menu')">← Voltar</div>
+            <div class="form-head">
+                <div class="form-badge">🩺 Médico · Login</div>
+                <h2 class="form-title">Bem-vindo<br /><em>de volta.</em></h2>
+                <p class="form-subtitle">Entre com seu Gmail e senha para acessar sua conta médica.</p>
+            </div>
+            <div class="form-card">
+                <div class="field">
+                    <label>Gmail *</label>
+                    <input type="email" placeholder="medico@gmail.com" id="lm-email" required />
+                </div>
+                <div class="field">
+                    <label>Senha *</label>
+                    <input type="password" placeholder="••••••••" id="lm-senha" required />
+                    <span class="forgot">Esqueci minha senha</span>
+                </div>
+                <button class="btn-submit" onclick="submitLogin('medico')">Entrar →</button>
+                <div class="login-divider"><span>ou</span></div>
+                <p class="form-alt">Não tem conta? <span onclick="showPage('cadastro-medico')">Criar conta médica
+                        →</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ LOGIN: EMPRESA ═══════════ -->
+    <div class="form-page" id="page-login-empresa">
+        <div class="form-wrap">
+            <div class="form-back" onclick="showPage('login-menu')">← Voltar</div>
+            <div class="form-head">
+                <div class="form-badge">🏢 Empresa · Login</div>
+                <h2 class="form-title">Acesso<br /><em>Empresarial.</em></h2>
+                <p class="form-subtitle">Entre com o Gmail corporativo, CNPJ e senha da sua empresa.</p>
+            </div>
+            <div class="form-card">
+                <div class="field">
+                    <label>Gmail Corporativo *</label>
+                    <input type="email" placeholder="rh@empresa.com" id="le-email" required />
+                </div>
+                <div class="field">
+                    <label>CNPJ *</label>
+                    <input type="text" placeholder="00.000.000/0000-00" id="le-cnpj" maxlength="18"
+                        oninput="maskCNPJ(this)" required />
+                </div>
+                <div class="field">
+                    <label>Senha *</label>
+                    <input type="password" placeholder="••••••••" id="le-senha" required />
+                    <span class="forgot">Esqueci minha senha</span>
+                </div>
+                <button class="btn-submit" onclick="submitLogin('empresa')">Entrar →</button>
+                <div class="login-divider"><span>ou</span></div>
+                <p class="form-alt">Não tem conta? <span onclick="showPage('cadastro-empresa')">Criar conta empresarial
+                        →</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ SUCCESS ═══ -->
+    <div class="page" id="page-success">
+        <div class="success-ring">✅</div>
+        <h2 class="success-title" id="success-title">Tudo certo!</h2>
+        <p class="success-text" id="success-msg">Operação realizada com sucesso.</p>
+        <div class="db-preview" id="db-output"></div>
+        <div class="success-btns">
+            <button class="btn btn-gold" onclick="showPage('home')">Ir para o início →</button>
+            <button class="btn btn-ghost" onclick="showPage('menu')">Novo cadastro</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
